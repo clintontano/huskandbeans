@@ -1,0 +1,210 @@
+/* Corporate Layout Styles */
+
+/* Hero */
+.hero {
+    position: relative;
+    min-height: 85vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Split layout */
+    align-items: center;
+    gap: 4rem;
+    padding: 2rem;
+    max-width: 1600px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* Image on left with rounded corners */
+.heroImage {
+    width: 100%;
+    height: 80vh;
+    /* Fixed height for consistency */
+    object-fit: cover;
+    border-radius: 24px;
+    /* Rounded corners */
+    box-shadow: var(--shadow-md);
+    z-index: 1;
+    order: 2;
+    /* Move to right */
+}
+
+.heroOverlay {
+    display: none;
+    /* Removed overlay as it's not a background anymore */
+}
+
+.heroContent {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    color: var(--color-text-main);
+    /* Dark text since it's on white/gray */
+    text-align: left;
+}
+
+.heroTitle {
+    font-size: 4rem;
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--color-primary);
+}
+
+.ctaBtn {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 1rem 2.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    border-radius: 4px;
+}
+
+.ctaBtn:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Sections */
+.section {
+    padding: 6rem 0;
+}
+
+.bgGray {
+    background-color: var(--color-bg-light);
+}
+
+.container {
+    max-width: 1400px;
+    padding: 0 2rem;
+    margin: 0 auto;
+}
+
+/* Stats/Glance Grid */
+.glanceGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    padding: 3rem 0;
+}
+
+.glanceItem h3 {
+    font-size: 3.5rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+}
+
+.glanceItem p {
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+}
+
+/* Split Section */
+.splitSection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    min-height: 500px;
+}
+
+.splitContent {
+    padding: 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.splitBgGreen {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.splitBgWhite {
+    background-color: white;
+    color: var(--color-text-main);
+}
+
+.splitImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.splitTitle {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.splitText {
+    font-size: 1.15rem;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+}
+
+.lightLink {
+    color: white;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.darkLink {
+    color: var(--color-primary);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        height: auto;
+        min-height: auto;
+        gap: 2rem;
+        padding-top: 2rem;
+    }
+
+    .heroImage {
+        height: 50vh;
+        order: -1;
+    }
+
+    /* Image top on mobile */
+    .heroContent {
+        padding: 0;
+    }
+
+    .heroTitle {
+        font-size: 3rem;
+    }
+
+    .splitSection {
+        grid-template-columns: 1fr;
+    }
+
+    .splitImage {
+        height: 400px;
+    }
+
+    .splitContent {
+        padding: 3rem 2rem;
+    }
+
+    .glanceGrid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
